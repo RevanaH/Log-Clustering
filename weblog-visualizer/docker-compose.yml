@@ -1,0 +1,18 @@
+# Web Log Visualizer
+#
+# Usage:
+#   1. Place .log files in ./inputs/
+#   2. Run: docker compose up --build
+#   3. Open: http://localhost:8000
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount input/output directories
+      - ./inputs:/app/inputs
+      - ./outputs:/app/outputs
+    environment:
+      - DEBUG=false
